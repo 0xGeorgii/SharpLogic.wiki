@@ -10,6 +10,8 @@
         | _ -> [ formula ]
 ```
 
+This function builds the sequence of calculation steps, based on the recursion from the very bottom level of variables to the highest one of formulas. Execution ordering supports by the formula definition syntax.
+
 ## Example
 
 Input: `let frm = Formula.Impl(Conj(Var "P", Var "Q"), Bic(Var "R", Neg(Var "S")))`
