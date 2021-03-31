@@ -12,11 +12,23 @@
 
 ## Example
 
-Input:
+Input: `let frm = Formula.Impl(Conj(Var "P", Var "Q"), Bic(Var "R", Neg(Var "S")))`
 
 Output:
+```
+    Var "P"
+    Var "Q"
+    Var "R"
+    Var "S"
+    Neg (Var "S")
+    Conj (Var "P", Var "Q")
+    Bic (Var "R", Neg (Var "S"))
+    Impl (Conj (Var "P", Var "Q"), Bic (Var "R", Neg (Var "S")))
+```
 
 ## Usage
 
 ```
+    let frm = Formula.Impl(Conj(Var "P", Var "Q"), Bic(Var "R", Neg(Var "S")))
+    let formulaCalcList = BuildFormulaCalcList frm |> List.sortBy(fun f -> FormulaCaclDepth f)
 ```
