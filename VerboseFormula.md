@@ -22,10 +22,17 @@ These rules allow to produces a cross-platform verbatim string with clear meanin
 
 All parentheses are presented and never omitted.
 
-**Example:**
+## Example
 
 Input: `Formula.Impl(Conj(Var "P", Var "Q"), Bic(Var "R", Neg(Var "S")))`
 
 Output: `((P && Q) -> (R <=> ~S))`
 
 Output': ``((P ∧ Q) → (R ⇔ ¬S))``
+
+## Usage
+
+```
+    let frm = Formula.Impl(Conj(Var "P", Var "Q"), Bic(Var "R", Neg(Var "S"))) // initialize a formula
+    printf "%s" (VerboseFormula frm) // verbose the formula and print it
+```
