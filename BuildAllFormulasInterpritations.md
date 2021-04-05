@@ -11,6 +11,12 @@
         cartList data
 ```
 
+There are only two steps to calculate all possible interpretations for a formula in the propositional logic.
+1. Filter out all non-variable elements.
+2. Build a cartesian product for a list length of (1.) with the possible values as a parameter.
+
+P.S. to expand the function for a modal logic the function to retrieve possible combinations for a input set from `fun _ -> [ true; false ]` to `fun _ -> [ true; semitrue; false; semifalse ]`
+
 ## Example
 
 Input:
