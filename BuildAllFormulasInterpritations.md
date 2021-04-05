@@ -11,10 +11,12 @@
         cartList data
 ```
 
-## Examaple
+## Example
 
 Input:
 
 Output:
 
 ## Usage
+
+`let formulaInterpritations = BuildAllFormulasInterpritations formulas`
