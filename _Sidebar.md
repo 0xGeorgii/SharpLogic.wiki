@@ -14,3 +14,4 @@ Functions
 * [BuildAllFormulasInterpritations](https://github.com/GeorgePlotnikov/SharpLogic/wiki/BuildAllFormulasInterpritations)
 * [CalcFormulaDepth](https://github.com/GeorgePlotnikov/SharpLogic/wiki/CalcFormulaDepth)
 * [CalcFormula](https://github.com/GeorgePlotnikov/SharpLogic/wiki/CalcFormula)
+* [VerboseTableuxCalculus](https://github.com/GeorgePlotnikov/SharpLogic/wiki/VerboseTableuxCalculus)
