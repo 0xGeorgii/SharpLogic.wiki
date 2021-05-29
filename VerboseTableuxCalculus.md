@@ -81,6 +81,10 @@
 
 Input:
 ```
+    let frm = Formula.Impl(Conj(Var "P", Var "Q"), Bic(Var "R", Neg(Var "S")))
+    let formulaCalcList = BuildFormulaCalcList frm |> List.sortBy(fun f -> CalcFormulaDepth f)
+    let formulaInterpritations = BuildAllFormulasInterpritations formulaCalcList
+    let output =  VerboseTableuxCalculus formulaCalcList formulaInterpritations
 ```
 
 Output:
