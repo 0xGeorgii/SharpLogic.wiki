@@ -76,6 +76,23 @@
             sb.Append "\r\n" |> ignore
         sb.ToString()
 ```
+This formula calculates trivial formulas and builds string output in the table view. Trivial formulas calculation is performed by using [CalcFormula](https://github.com/GeorgePlotnikov/SharpLogic/wiki/CalcFormula) method.
+
+There is one inner method:
+```
+        let sb = new System.Text.StringBuilder()
+        let subFormulasVals = new Dictionary<Formula, bool>()
+        let _saveFormulaValueAndPrint = fun formula value ->
+            if not(subFormulasVals.ContainsKey(formula)) then subFormulasVals.Add(formula, value) else subFormulasVals.Item(formula) <- value
+            sb.Append $"{value}\t" |> ignore
+            let len = ((VerboseFormula formula).Length / 8)
+            for _ = 1 to len do
+                sb.Append "\t" |> ignore
+```
+
+Then it does iterates through all possible interpretations and saves the output as a string. To find a particular Variable value it searches for
+`let leftVal = formulaCalcList |> List.findIndex(fun h -> h = Var(x))` index of the Variable and make up an Atom
+`Impl(Const(rowVarValues.Item(leftVal))` and then evaluates by [CalcFormula](https://github.com/GeorgePlotnikov/SharpLogic/wiki/CalcFormula) method.
 
 ## Example
 
