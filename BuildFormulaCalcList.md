@@ -1,12 +1,20 @@
 ```
     let rec BuildFormulaCalcList formula =
         match formula with
-        | Var(n) -> [Var(n)]
-        | Disj(n, m) -> [formula] @ BuildFormulaCalcList(n) @ BuildFormulaCalcList(m)
-        | Conj(n, m) -> [formula] @ BuildFormulaCalcList(n) @ BuildFormulaCalcList(m)
-        | Neg(n) -> [formula] @ BuildFormulaCalcList(n)
-        | Bic(n, m) -> [formula] @ BuildFormulaCalcList(n) @ BuildFormulaCalcList(m)
-        | Impl(n, m) -> [formula] @ BuildFormulaCalcList(n) @ BuildFormulaCalcList(m)
+        | Var (n) -> [ Var(n) ]
+        | Disj (n, m) ->
+            formula
+            :: (BuildFormulaCalcList(n) @ BuildFormulaCalcList(m))
+        | Conj (n, m) ->
+            formula
+            :: (BuildFormulaCalcList(n) @ BuildFormulaCalcList(m))
+        | Neg (n) -> formula :: BuildFormulaCalcList(n)
+        | Bic (n, m) ->
+            formula
+            :: (BuildFormulaCalcList(n) @ BuildFormulaCalcList(m))
+        | Impl (n, m) ->
+            formula
+            :: (BuildFormulaCalcList(n) @ BuildFormulaCalcList(m))
         | _ -> [ formula ]
 ```
 
@@ -32,5 +40,7 @@ Output:
 
 ```
     let frm = Formula.Impl(Conj(Var "P", Var "Q"), Bic(Var "R", Neg(Var "S")))
-    let formulaCalcList = BuildFormulaCalcList frm |> List.sortBy(fun f -> FormulaCaclDepth f)
+    let formulaCalcList =
+        BuildFormulaCalcList frm
+        |> List.sortBy (fun f -> CalcFormulaDepth f)
 ```
