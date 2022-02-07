@@ -1,7 +1,7 @@
 ```
     let IsFormulaValid formula =
         match formula with
-        Var(n) -> true
+        | Var(n) -> true
         | Neg(n) -> true
         | Conj(Const(n), m) -> true
         | Conj(n, Const(m)) -> true
@@ -14,7 +14,7 @@
         | _ -> false
 ```
 
-**IsFormulaValid** function determines whether a formula valid based on the definition from the [Symbolic Logic and Mechanical Theorem Proving](https://amzn.to/39287FK).
+**IsFormulaValid** function determines whether a formula is valid based on the definition from the [Symbolic Logic and Mechanical Theorem Proving](https://amzn.to/39287FK).
 
 ```
 Definition Well-formed formulas, or formulas for short, in the propositional
