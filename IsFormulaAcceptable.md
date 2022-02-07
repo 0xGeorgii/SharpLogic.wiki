@@ -1,5 +1,5 @@
 ```
-    let IsFormulaValid formula =
+    let IsFormulaAcceptable formula =
         match formula with
         | Var(n) -> true
         | Neg(n) -> true
