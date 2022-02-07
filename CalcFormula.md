@@ -1,6 +1,6 @@
 ```
 let CalcFormula formula =
-    match formula with
+    | match formula with
     | Conj(Const(X), Const(Y)) -> X && Y
     | Disj(Const(X), Const(Y)) -> X || Y
     | Neg(Const(X)) -> not X
