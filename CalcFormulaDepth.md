@@ -1,6 +1,6 @@
 ```
     let rec CalcFormulaDepth formula =
-        match formula with
+        | match formula with
         | Var(n) -> 1
         | Disj(n, m) -> 1 + CalcFormulaDepth(n) + CalcFormulaDepth(m)
         | Conj(n, m) -> 1 + CalcFormulaDepth(n) + CalcFormulaDepth(m)
